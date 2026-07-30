@@ -110,7 +110,7 @@ jobs:
           DISPLAY_NAME: ${{ steps.meta.outputs.display_name }}
         run: |
           BINARY="$RUNNER_TEMP/DerivedData/Build/Products/Release/${DISPLAY_NAME}.app/Contents/MacOS/${DISPLAY_NAME}"
-          lipo -verify_arch arm64 x86_64 "$BINARY"
+          lipo "$BINARY" -verify_arch arm64 x86_64
 
       # Pack the .app + an /Applications symlink into a compressed DMG under dist/.
       - name: Package DMG
