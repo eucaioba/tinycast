@@ -166,6 +166,10 @@ needed. Run it from the **Actions** tab (`Release` → **Run workflow**) and pic
   Beta gets an auto-incrementing `-beta.N` suffix (`N` = the Actions run number)
   so re-running never collides; stable ships the version as-is.
 - **version** — base semver, e.g. `0.2.0`.
+- **signing mode** — use `managed` for official releases, which imports the stable signing
+  certificate from repository secrets. Forks used only for personal builds can select `personal`;
+  it uses ad hoc signing and needs no certificate secrets, but macOS permissions may need granting
+  again after each update.
 
 It builds on a `macos-26` runner with Xcode 26 and publishes a universal Apple Silicon + Intel
 GitHub Release tagged `v<full-version>` with a versioned DMG asset
