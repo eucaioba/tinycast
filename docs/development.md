@@ -167,9 +167,10 @@ needed. Run it from the **Actions** tab (`Release` → **Run workflow**) and pic
   so re-running never collides; stable ships the version as-is.
 - **version** — base semver, e.g. `0.2.0`.
 
-It builds on a `macos-26` runner with Xcode 26 and publishes a GitHub Release tagged
-`v<full-version>` with a versioned DMG asset (`Tinycast-<full-version>.dmg`), marked prerelease
-for beta. On success it also bumps the matching cask in the tap (below).
+It builds on a `macos-26` runner with Xcode 26 and publishes a universal Apple Silicon + Intel
+GitHub Release tagged `v<full-version>` with a versioned DMG asset
+(`Tinycast-<full-version>.dmg`), marked prerelease for beta. The pipeline verifies both
+architectures before packaging. On success it also bumps the matching cask in the tap (below).
 
 ### Homebrew tap automation
 
